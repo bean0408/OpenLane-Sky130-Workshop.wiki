@@ -26,14 +26,17 @@ The OpenLane tools comes in two different modes, namely interactive and fully-au
 `./flow.tcl -design <design name>`
 
 The interactive mode lets the user go through the physical step one by one and allows the user to fine tune the specs should the need arise to better meet the desired specs. The command for this is:-\
-`./flow.tcl -interactive`
+`./flow.tcl -interactive` \
+[[images/openlane_shell.png]]\
+[[images/mergedlef_prep.png]]
 
 Upon entering the shell, enter the following commands to prep the design and initiate the synthesis process:-\
 `package require openlane 0.9` \
 `prep -design picorv32a -tag -trial` \
-`run_synthesis`
+`run_synthesis`\
+[[images/synthesis.png]]
 
-The tools involved in the synthesis stage and their respective functions are :- \
+The tools involved in the synthesis stage and their respective functions are :- 
 1. yosys - Performs RTL synthesis
 2. abc - Performs technology mapping
 3. OpenSTA - Pefroms static timing analysis on the resulting netlist to generate timing reports
@@ -48,11 +51,15 @@ The floorplan and placement stages can be run using the commands below:-\
 `run_floorplan`\
 `run_placement` 
 
+[[images/floorplan_comp.png]]\
+[[images/placement_completed.png]]\
+[[images/placement.png]]
+
 Below are some the switch examples for the floorplanning stage and their respective functions:- \
 `FP_CORE_UTIL - The core utilization percentage. ` \
 `FP_ASPECT_RATIO - The core's aspect ratio (height / width).` \
 `FP_IO_HMETAL - The metal layer on which to place the io pins horizontally` \
-`FP_IO_VMETAL - The metal layer on which to place the io pins vertically` \
+`FP_IO_VMETAL - The metal layer on which to place the io pins vertically` 
 
 The rest can be found at:-\
 https://github.com/efabless/openlane/tree/master/configuration
@@ -65,58 +72,65 @@ The command below can be used to view the layout of the design which has already
 
 ## Day 3 - Inverter Simulation with NGSpice 
 The Workshop comes with a pre-designed inverter layout, courtesy of Nickson Jose, which can be used obtained by using the following command:-\
-`git clone https://github.com/nickson-jose/vsdstdcelldesign.git` \
+`git clone https://github.com/nickson-jose/vsdstdcelldesign.git` 
 
 To view the layout of the inverter, use the following command:-\
-`magic -T techfile magicfile`
+`magic -T techfile magicfile`\
+[[images/what_and_nmos.png]]
 
 In magic, to extract the in the spice form, run the following commands:-\
 `extract all` \
 `ext2spice cthresh 0 rthresh 0` \
-`ext2spice`
-
-
+`ext2spice` \
+[[images/ext2spice.png]]
 
 The spice deck can be edited to include the stimulus for the simulation as shown in the figure above. Basically the components of a spice deck include
 the transistor model files, stimulus (ie Input Voltage Sources, Power, GND), transistor connections and transistor sizes. In the spice deck, the ngspice simulation can be run using the the command below. After running the command, a window with a simulation waveform will pop up. Measurements can then be done for delay and slew of a standard cell by zooming in and clicking on specific points on the waveform. \
-`ngspice <.spice_file_directory>`
+`ngspice <.spice_file_directory>`\
 `plot y vs time a` \
-
+[[images/spice_deck.png]]\
+[[images/ngspicesim.png]]
 
 One of the interesting things is that a custom designed standard cell can be plugged in to a design. Just include the lef of the designed standard cell and rerun the synthesis stage as follows:-\
 `set ::env(EXTRA_LEFS) [glob $::env(OPENLANE_ROOT)/designs/$::env(DESIGN_NAME)/src/*.lef]`\
 `set lefs [glob $::env(DESIGN_DIR)/src/*.lef]`\
 `add_lefs -src $lefs`\
-`run_synthesis`\
+`run_synthesis`
 
-In the following figures, it can be seen that the designed inverter cell has been included in the updated layout.
-
+In the following figures, it can be seen that the designed inverter cell has been included in the updated layout.\
+[[images/inv_inserted.png]]
 
 *Note: Some useful Magic Keys include:-\
 S- Select\
-V- Zoom\
+V- Zoom
 
 ## Day 4 - Static Timing Analysis and CTS
 After the placement stage, the CTS is run to generate a clock tree so as to minimize clock skew. The command for this is:- \
 `run_cts`\
+[[images/tritonCTS.png]]
 
-As can be seen, there is a violation in the report for the setup time as it has a negative slack. This can be fixed by upsizing the buffers that are driving a particular node. This cane be done by executing the command below:- \
+As can be seen, there is a violation in the report for the setup time as it has a negative slack. This can be fixed by upsizing the buffers that are driving a particular node. This cane be done by executing the command below:- 
 
-`replace_cell <net name> <upsized buffer name>`
+`replace_cell <net name> <upsized buffer name>`\
+[[images/change_buff.png]]
 
 To generate the power distribution network, the following command is used:\
-`gen_pdn`
+`gen_pdn`\
+[[images/gen_pdn.png]]
 
 ## Day 5 - Routing and SPEF Generation
 
 
 FastRoute is the tool responsible for global routing while TritonRoute executes the detailed routing. The routin stage is initiated by the following command:-\
-`run_routing`
+`run_routing`\
+[[images/routing.png]] \//done routing
+[[images/routed_def.png]]\ //routed_def
 
 As of the time of the workshop, the SPEFExtractor has not been integrated with the OpenLane flow so the the extraction is run outside the flow.
 The command for that is given by the following:-\
-`python.3 main.py <lef path> <routing.def path>`
+`python.3 main.py <lef directory> <routing.def directory>`\
+[[images/spef.png]]\//donespef
 
 
 ## Acknowledgements
-Thank you to 
+Thank you to Kunal Gnosh from VSD and Nickson Jose for conducting this workshop.
