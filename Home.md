@@ -121,15 +121,15 @@ To generate the power distribution network, the following command is used:\
 ## Day 5 - Routing and SPEF Generation
 
 
-FastRoute is the tool responsible for global routing while TritonRoute executes the detailed routing. The routin stage is initiated by the following command:-\
+FastRoute is the tool responsible for global routing while TritonRoute executes the detailed routing. The routing stage is initiated by the following command:-\
 `run_routing`\
-[[images/routing.png]] \//done routing
-[[images/routed_def.png]]\ //routed_def
+[[images/routing.png]] \
+[[images/final_def.png]]
 
 As of the time of the workshop, the SPEFExtractor has not been integrated with the OpenLane flow so the the extraction is run outside the flow.
 The command for that is given by the following:-\
 `python.3 main.py <lef directory> <routing.def directory>`\
-[[images/spef.png]]\//donespef
+[[images/spef2.png]]
 
 
 ## Acknowledgements
