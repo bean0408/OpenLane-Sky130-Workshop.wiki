@@ -139,11 +139,15 @@ FastRoute is the tool responsible for global routing while TritonRoute executes 
 
 [[images/routing.png]] 
 
+The figure below shows the final def layout which has completed all the steps in the flow.
+
 [[images/final_def.png]]
 
 As of the time of the workshop, the SPEFExtractor has not been integrated with the OpenLane flow so the the extraction is run outside the flow.
 The command for that is given by the following:-\
 `python.3 main.py <lef directory> <routing.def directory>`
+
+The spef can be found in the following directory:-
 
 [[images/spef2.png]]
 
